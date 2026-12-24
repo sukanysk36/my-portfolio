@@ -128,7 +128,9 @@
 
                 const pdf = await pdfjsLib.getDocument(
                     "resume/resume.pdf"
-                ).promise;
+                ).promise;const pdf = await pdfjsLib.getDocument(
+                        "resume.pdf"
+                    ).promise;
 
                 // Load first page
                 const page = await pdf.getPage(1);
