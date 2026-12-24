@@ -52,16 +52,19 @@
 
                         <p><strong>College:</strong> Maratha Mandal Engineering College</p>
 
-                        <p><strong>Email:</strong> sukanyakambar3636@gmail.com </p>
+                        <p><strong>Email:</strong> sukanyakambar3636@gmail.com</p>
 
-                        <p><strong>Phone:</strong> 9380637544 </p>
+                        <p><strong>Phone:</strong> 9380637544</p>
 
                     </div>
 
-                   <button type="button" class="resume-btn" onclick="showResume()">
-                                View My Resume →
-                            </button>
-                    </div>
+                    <button type="button"
+                            class="resume-btn"
+                            onclick="showResume()">
+                        View My Resume →
+                    </button>
+
+                </div>
 
             </div>
 
@@ -80,7 +83,7 @@
 
             </div>
 
-            <!-- ONLY ONE DOWNLOAD BUTTON -->
+            <!-- DOWNLOAD BUTTON -->
             <div class="download-section">
 
                 <a href="resume.pdf"
@@ -95,7 +98,9 @@
 
             </div>
 
-            <button class="back-btn" onclick="showBiodata()">
+            <button type="button"
+                    class="back-btn"
+                    onclick="showBiodata()">
                 ← Back to Biodata
             </button>
 
@@ -125,11 +130,8 @@
 
             try {
 
-                const pdf = await pdfjsLib.getDocument(
-                    "resume/resume.pdf"
-                ).promise;const pdf = await pdfjsLib.getDocument(
-                        "resume.pdf"
-                    ).promise;
+                // Load PDF from the main project folder
+                const pdf = await pdfjsLib.getDocument("resume.pdf").promise;
 
                 // Load first page
                 const page = await pdf.getPage(1);
@@ -168,7 +170,7 @@
         }
 
 
-        // Open resume
+        // Open resume page
         function showResume() {
 
             document.getElementById("biodata").hidden = true;
@@ -182,7 +184,7 @@
         }
 
 
-        // Return to biodata
+        // Return to biodata page
         function showBiodata() {
 
             document.getElementById("resumePage").hidden = true;
